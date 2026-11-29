@@ -380,12 +380,12 @@ body.idle #nav{opacity:0;transform:translateY(20px)}
 
 <!-- 01 ───── หน้าปก ───── -->
 <section class="slide" id="s-title" data-title="Embedded System · AIoT"
-  data-note="ทักทาย แนะนำตัวทั้งสองคน บอกว่าวันนี้จะพาดูว่าโลกแอนะล็อกคุยกับไมโครคอนโทรลเลอร์ได้ยังไง มีของให้เล่นและฟังเสียงจริง ท้ายคาบมีเกมแข่งกัน ลองขยับเมาส์ให้ดูว่าคลื่นเปลี่ยนตาม เส้นสีส้มคือ ADC แบบสดๆ">
+  data-note="ทักทาย แนะนำตัวทั้งสองคน บอกว่าวันนี้จะพาดูว่าโลกแอนะล็อกคุยกับไมโครคอนโทรลเลอร์ได้ยังไง มีของให้ลองเล่น ลองขยับเมาส์ให้ดูว่าคลื่นเปลี่ยนตาม เส้นสีส้มคือ ADC แบบสดๆ">
   <canvas id="heroCv" aria-hidden="true"></canvas>
   <div class="wrap">
     <span class="hero-tag"><i></i>10301366 Embedded System · หัวข้อที่ 5</span>
     <h1 style="margin-top:.35em">การแปลงสัญญาณ<br><span class="grad">ดิจิทัล ↔ แอนะล็อก</span></h1>
-    <p class="lead">Analog-to-Digital (ADC) &amp; Digital-to-Analog (DAC)<br>สะพานเชื่อมระหว่างโลกจริงกับโลกของ AI</p>
+    <p class="lead">Analog to Digital Converter (ADC)<br>Digital to Analog Converter (DAC)<br>สะพานเชื่อมระหว่างโลกจริงกับโลกของ AI</p>
     <div class="team">
       <div class="person"><div class="av">ช</div><div><b>นาย ชิณวัฒน์ ตันติสิทธิพร</b><span>6604101320</span></div></div>
       <div class="person"><div class="av">ณ</div><div><b>นาย ณัฐธชนพงศ์ ไชยศรี</b><span>6604101328</span></div></div>
@@ -394,10 +394,8 @@ body.idle #nav{opacity:0;transform:translateY(20px)}
       <button class="btn" data-goto="s-pipeline">🌍 ภาพรวม</button>
       <button class="btn" data-goto="s-demo">▶ ลองเล่น</button>
       <button class="btn" data-goto="s-adc">⚙ ADC</button>
-      <button class="btn" data-goto="s-nyquist">📈 Nyquist</button>
       <button class="btn" data-goto="s-dac">〰️ DAC</button>
-      <button class="btn" data-goto="s-board">🔧 บอร์ดจริง</button>
-      <button class="btn primary" data-goto="s-quiz">🎮 เกม</button>
+      <button class="btn primary" data-goto="s-summary">✅ สรุป</button>
     </div>
     <p class="hint">กดหัวข้อหรือการ์ดเพื่อดูเนื้อหา · ขยับเมาส์เพื่อบังคับคลื่น · <kbd>→</kbd> ไปต่อ · <kbd>F</kbd> เต็มจอ · <kbd>N</kbd> โน้ตผู้พูด · <kbd>R</kbd> อ้างอิง · <kbd>T</kbd> สว่าง/มืด</p>
   </div>
@@ -521,131 +519,48 @@ body.idle #nav{opacity:0;transform:translateY(20px)}
   </div>
 </section>
 
-<!-- 04 ───── Nyquist: ดู + ฟัง ───── -->
-<section class="slide" id="s-nyquist" data-title="Nyquist · Aliasing"
-  data-note="เปรียบเทียบง่ายๆ: ล้อรถในหนังที่ดูหมุนย้อนกลับ เพราะกล้องถ่ายไม่ถี่พอ แท็บดูภาพ: กดปุ่มสุ่มพอ ใกล้ขอบ แล้ว Aliasing เส้นประสีชมพูคือสิ่งที่ไมโครคอนโทรลเลอร์เห็น ซึ่งไม่ใช่ของจริง แท็บฟังเสียง: เตือนให้เบาเสียงก่อน กดเล่นที่ 44.1 kHz จะได้ยินเสียงสูงขึ้นปกติ ลดเป็น 8 kHz จะได้ยินสูงขึ้นแล้ววกกลับลงเอง นั่นคือ Aliasing ติ๊กเปิดฟิลเตอร์จะเงียบแทนที่จะเพี้ยน ลดบิตเหลือ 2-4 เสียงจะแตกซ่า">
-  <div class="wrap">
-    <p class="kicker"><i></i>Sampling theory</p>
-    <h2>Nyquist: ต้องสุ่ม <span class="grad">เร็วกว่า 2 เท่า</span> ไม่งั้นเสียง<span class="grad">เพี้ยน</span></h2>
-    <span class="formula">อัตราสุ่ม &gt; 2 × ความถี่สูงสุดของสัญญาณ</span>
-    <p class="muted small" style="margin:.2em 0 .4em">เหมือนล้อรถในหนังที่ดูหมุนย้อนกลับ เพราะกล้องถ่ายภาพไม่ถี่พอ &nbsp;<button type="button" class="more" data-detail="nyq" aria-haspopup="dialog">อ่านเพิ่ม ›</button></p>
-    <div class="seg" data-tabs style="margin:.3em 0 .8em">
-      <button class="btn" data-tab="tabAlias" aria-pressed="true">📈 ดู Aliasing</button>
-      <button class="btn" data-tab="tabSound" aria-pressed="false">🔊 ฟังเสียง</button>
-    </div>
-    <div id="tabAlias" class="tabpanel">
-      <div class="grid g2" style="align-items:start">
-        <div>
-          <canvas id="cAlias" class="cv scope" style="height:clamp(200px,32vh,300px)" role="img" aria-label="กราฟสัญญาณจริง จุดสุ่ม และสัญญาณ alias"></canvas>
-          <div class="legend"><span style="color:var(--cyan)"><i style="background:var(--cyan)"></i><span style="color:var(--muted)">สัญญาณจริง</span></span><span style="color:var(--amber)"><i style="background:var(--amber)"></i><span style="color:var(--muted)">จุดที่ ADC สุ่มได้</span></span><span style="color:var(--pink)"><i style="background:var(--pink)"></i><span style="color:var(--muted)">สัญญาณที่ MCU "เห็น" (alias)</span></span></div>
-        </div>
-        <div>
-          <label class="ctl" style="margin-top:0"><span>ความถี่ของสัญญาณ = <b id="fAV">5</b> Hz</span><input type="range" id="fA" min="1" max="40" value="5"></label>
-          <label class="ctl"><span>อัตราสุ่ม = <b id="fsAV">40</b> ครั้ง/วินาที</span><input type="range" id="fsA" min="4" max="64" value="40"></label>
-          <div class="row"><button class="btn" data-pre="5,40">✔ สุ่มพอ</button><button class="btn" data-pre="18,40">⚠ ใกล้ขอบ</button><button class="btn" data-pre="36,40">✖ Aliasing</button></div>
-          <div id="statAlias" class="status ok"></div>
-          <p class="muted small">ทางแก้: ใส่<b>ฟิลเตอร์</b>ก่อนเข้า ADC เพื่อตัดความถี่สูงเกินไปทิ้งก่อนสุ่ม</p>
-        </div>
-      </div>
-    </div>
-    <div id="tabSound" class="tabpanel" hidden>
-      <div class="grid g2" style="align-items:start">
-        <div>
-          <canvas id="cSnd" class="cv scope" style="height:clamp(210px,34vh,320px)" role="img" aria-label="กราฟความถี่เทียบเวลา ความถี่จริงและความถี่ที่ได้ยินหลังเกิด Aliasing"></canvas>
-          <div class="legend"><span style="color:var(--cyan)"><i style="background:var(--cyan)"></i><span style="color:var(--muted)">ความถี่จริง (กวาด 200 Hz → 10 kHz)</span></span><span style="color:var(--pink)"><i style="background:var(--pink)"></i><span style="color:var(--muted)">ความถี่ที่ "ได้ยิน"</span></span><span style="color:var(--amber)"><i style="background:var(--amber)"></i><span style="color:var(--muted)">Nyquist = fs/2</span></span></div>
-        </div>
-        <div>
-          <div class="ctl" style="margin-top:0"><span>อัตราสุ่ม (ครั้ง/วินาที)</span><div class="seg" id="sFs">
-            <button class="btn" data-sfs="4000" aria-pressed="false">4 kHz</button><button class="btn" data-sfs="8000" aria-pressed="true">8 kHz</button><button class="btn" data-sfs="16000" aria-pressed="false">16 kHz</button><button class="btn" data-sfs="44100" aria-pressed="false">44.1 kHz</button></div></div>
-          <div class="ctl"><span>ความละเอียด</span><div class="seg" id="sBits">
-            <button class="btn" data-sbits="2" aria-pressed="false">2 บิต</button><button class="btn" data-sbits="4" aria-pressed="false">4 บิต</button><button class="btn" data-sbits="8" aria-pressed="false">8 บิต</button><button class="btn" data-sbits="16" aria-pressed="true">16 บิต</button></div></div>
-          <label class="ctl row" style="gap:.6em"><input type="checkbox" id="sAA"><span style="margin:0">เปิดฟิลเตอร์ป้องกันเสียงเพี้ยน (ตัดเสียงสูงเกินก่อนสุ่ม)</span></label>
-          <div class="row" style="margin-top:.3em"><button class="btn primary big" id="sPlay">▶ เล่นเสียงกวาดความถี่</button></div>
-          <p class="muted small" id="sInfo" style="margin-top:.5em"></p>
-          <p class="muted small">⚠ ปรับเสียงลำโพงให้เบาก่อนกดเล่น</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- 05 ───── DAC: ตัวเลข → แรงดัน → อุปกรณ์ ───── -->
 <section class="slide" id="s-dac" data-title="DAC · Control devices"
-  data-note="DAC ทำตรงข้ามกับ ADC เลื่อนแถบคำสั่งจาก CPU ให้ดู เลขมากแรงดันมาก พัดลมหมุนเร็วขึ้นและไฟสว่างขึ้น ภาพนี้เป็นการจำลองแบบง่าย ตัวอย่าง ค่า 128 จาก 256 ระดับได้ 1.65 V คือครึ่งหนึ่ง ย้ำว่าขา DAC จ่ายกระแสได้น้อย ต้องมีวงจรขับก่อนถึงมอเตอร์ และงานคุมมอเตอร์จริงนิยมใช้ PWM">
+  data-note="DAC คือตัวแปลงกลับ แปลงคำสั่งจาก CPU ที่เป็นตัวเลขให้เป็นสัญญาณแอนะล็อก ไปควบคุมอุปกรณ์ เช่น มอเตอร์ของพัดลม ลากแถบไปทางซ้าย ไฟออกน้อย พัดลมช้า ไฟสลัว แล้วลากไปทางขวา ไฟออกมาก พัดลมเร็ว ไฟสว่าง ยกตัวอย่างฟังเพลง เพลงในมือถือเป็นตัวเลข DAC เปลี่ยนเป็นไฟฟ้าส่งไปหูฟังจึงได้ยินเสียง พัดลมและการหรี่ไฟก็ใช้หลักเดียวกัน จบด้วย ADC คือขาเข้า DAC คือขาออก ปุ่มด้านล่างเก็บไว้เปิดตอนถูกถาม">
   <div class="wrap">
     <p class="kicker"><i></i>How DAC works</p>
-    <h2>DAC = <span class="grad">ตัวเลข → แรงดัน</span> → สั่งอุปกรณ์</h2>
-    <span class="formula">แรงดันออก = ค่าตัวเลข ÷ 256 × 3.3 V &nbsp;(DAC 8 บิต)</span>
-    <div class="grid g2" style="align-items:start">
-      <div>
-        <canvas id="cDac" class="cv scope" style="height:clamp(220px,38vh,330px)" role="img" aria-label="แอนิเมชันจำลอง DAC ค่าตัวเลขเปลี่ยนเป็นแรงดันแบบขั้นบันได ทำให้พัดลมหมุนและหลอดไฟสว่างตามค่า"></canvas>
-        <p class="muted small" style="margin:.4em 0 0">ภาพจำลองแบบง่าย: แรงดันมาก → มอเตอร์เร็ว ไฟสว่าง</p>
-      </div>
-      <div>
-        <label class="ctl" style="margin-top:0"><span>คำสั่งจาก CPU = <b id="dacV">128</b> (0–255)</span><input type="range" id="dacR" min="0" max="255" value="128"></label>
-        <div class="sg">
-          <div class="stat"><b id="dacBits">10000000</b><span>เลขฐานสอง 8 บิต</span></div>
-          <div class="stat"><b id="dacVolt">1.65 V</b><span>แรงดันที่ออกจาก DAC</span></div>
-        </div>
-        <ul class="clean small">
-          <li>ขา DAC จ่ายกระแสได้น้อย ต่อมอเตอร์ตรง ๆ ไม่ได้ → ต้องมี<b>วงจรขับ (motor driver)</b> <button type="button" class="more" data-detail="drive" aria-haspopup="dialog">อ่านเพิ่ม ›</button></li>
-          <li>งานคุมมอเตอร์นิยมใช้ <b>PWM</b> (เปิดปิดเร็ว ๆ) กับวงจรขับ <button type="button" class="more" data-detail="pwm" aria-haspopup="dialog">อ่านเพิ่ม ›</button></li>
-          <li>บอร์ดไม่มี DAC แต่อยากได้แรงดันเรียบ → <b>PWM + ตัวกรอง RC</b> <button type="button" class="more" data-detail="rc" aria-haspopup="dialog">อ่านเพิ่ม ›</button></li>
-          <li>เอาต์พุตของ DAC เป็นขั้นบันได → ผ่าน<b>ฟิลเตอร์</b>ให้เรียบ</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 ───── ADC ชนิด + บอร์ดจริง ───── -->
-<section class="slide" id="s-board" data-title="Types · Real boards"
-  data-note="ADC ไม่มีแบบไหนดีที่สุด เป็นการแลกกันระหว่างความเร็วกับความละเอียด ESP32 และ Arduino ใช้แบบ SAR ซึ่งสมดุลที่สุด ESP32 รุ่นเดิมมี DAC 2 ช่อง รุ่น S3 ไม่มี ต้องตรวจกับบอร์ดที่อาจารย์แจก เน้นว่าเปิด Wi-Fi แล้วขา ADC2 ใช้ไม่ได้ ให้ใช้ ADC1 ปิดท้ายด้วยสามอย่างที่ต้องจำ">
-  <div class="wrap">
-    <p class="kicker"><i></i>Types · Real boards</p>
-    <h2>ADC หลายแบบ และ <span class="grad">ที่ต้องระวังบน ESP32</span></h2>
-    <div class="grid g2">
-      <div class="card"><h3>🎯 ADC มีหลายแบบ <span class="muted small">(กดดูได้)</span></h3>
-        <div class="rowclk" role="button" tabindex="0" data-detail="flash" aria-haspopup="dialog" title="คลิกดูวิธีทำงาน">
-        <div class="meter"><em>Flash</em><div><i style="--v:100%"></i></div></div>
-        <p class="small muted" style="margin:0 0 .4em">เร็วสุด แต่ละเอียดน้อย และกินไฟมาก</p></div>
-        <div class="rowclk" role="button" tabindex="0" data-detail="sar" aria-haspopup="dialog" title="คลิกดูวิธีทำงาน">
-        <div class="meter am" style="--x:1"><em><b style="color:var(--amber)">SAR ★</b></em><div><i style="--v:60%"></i></div></div>
-        <p class="small muted" style="margin:0 0 .4em">สมดุลที่สุด · <b>ใช้ใน ESP32 และ Arduino</b></p></div>
-        <div class="rowclk" role="button" tabindex="0" data-detail="sd" aria-haspopup="dialog" title="คลิกดูวิธีทำงาน">
-        <div class="meter"><em>Sigma-Delta</em><div><i style="--v:100%;width:100%"></i></div></div>
-        <p class="small muted" style="margin:0">ละเอียดมาก แต่ช้า เช่น เครื่องชั่งดิจิทัล</p></div></div>
-      <div class="card hl"><h3>⚠ Uno vs ESP32 <button type="button" class="more" data-detail="board" aria-haspopup="dialog">อ่านเพิ่ม ›</button></h3>
-        <div class="sg" style="margin-bottom:.5em">
-          <div class="stat"><b style="font-size:1.1em"><i data-count="10">10</i> บิต</b><span>Uno · 0–5 V</span></div>
-          <div class="stat"><b style="font-size:1.1em"><i data-count="12">12</i> บิต</b><span>ESP32 · ~3.3 V</span></div>
-        </div>
-        <ul class="clean small" style="margin:0">
-          <li>เปิด Wi-Fi แล้วขา <b>ADC2</b> ใช้ไม่ได้ → ใช้ <b>ADC1</b> (GPIO32–39)</li>
-          <li>ADC ไวต่อสัญญาณรบกวน → ใส่ตัวเก็บประจุ <b>0.1 µF</b> และอ่านหลายรอบแล้วเฉลี่ย</li>
-          <li>ESP32 รุ่นเดิมมี DAC 2 ช่อง · <b>รุ่น S3 ไม่มี</b> (ตรวจกับบอร์ดจริง)</li>
-        </ul></div>
-    </div>
-    <p class="muted small" style="margin:.8em 0 .3em">3 อย่างที่ต้องจำ</p>
+    <h2>DAC = เปลี่ยน<span class="grad">ตัวเลข</span>ให้เป็น<span class="grad">สัญญาณแอนะล็อก</span></h2>
+    <canvas id="cDac" class="cv scope" style="height:clamp(190px,31vh,310px)" role="img" aria-label="แอนิเมชันจำลอง DAC ตัวเลขยิ่งมาก ไฟออกยิ่งมาก พัดลมหมุนเร็วขึ้นและหลอดไฟสว่างขึ้น"></canvas>
+    <label class="ctl"><span>👉 ลากเปลี่ยนตัวเลขจาก CPU = <b id="dacV">128</b></span><input type="range" id="dacR" min="0" max="255" value="128"></label>
+    <p class="muted small" style="margin:.2em 0 .4em">ตัวอย่างการใช้ DAC</p>
     <div class="grid g3">
-      <span class="formula" style="margin:0;text-align:center">สุ่ม &gt; 2 × ความถี่สูงสุด</span>
-      <span class="formula" style="margin:0;text-align:center">จำนวนระดับ = 2<sup>N</sup></span>
-      <span class="formula" style="margin:0;text-align:center">ขั้นละ = Vref ÷ 2<sup>N</sup></span>
+      <div class="card"><h3>🎧 ฟังเพลง</h3><p class="muted small" style="margin:0">เพลงในมือถือเป็นตัวเลข → DAC → หูฟังมีเสียง</p></div>
+      <div class="card"><h3>🌀 พัดลม</h3><p class="muted small" style="margin:0">CPU สั่งเลขมาก → DAC → มอเตอร์พัดลมเร็วขึ้น</p></div>
+      <div class="card"><h3>💡 หรี่ไฟ</h3><p class="muted small" style="margin:0">CPU ส่งเลขน้อย → DAC → ไฟสลัวลง</p></div>
     </div>
-    <p style="margin-top:.9em"><button class="btn primary big" data-goto="s-quiz">🎮 ทดสอบความเข้าใจ → ADC Quest</button></p>
+    <span class="formula" style="margin-top:.8em">ADC = ขาเข้า · DAC = ขาออก</span>
+    <p class="muted small" style="margin:.5em 0 0">อยากรู้ต่อ: <button type="button" class="more" data-detail="drive" aria-haspopup="dialog">ต่อมอเตอร์ยังไง ›</button> &nbsp; <button type="button" class="more" data-detail="pwm" aria-haspopup="dialog">PWM ›</button> &nbsp; <button type="button" class="more" data-detail="rc" aria-haspopup="dialog">ตัวกรอง RC ›</button></p>
   </div>
 </section>
 
-<!-- 07 ───── ควิซ ───── -->
-<section class="slide" id="s-quiz" data-title="Mini-game · ADC Quest"
-  data-note="ให้เพื่อนในห้องช่วยกันตอบ กด 1-4 บนคีย์บอร์ดเพื่อเลือกคำตอบ หลังตอบจะมีคำอธิบายให้ทบทวนเนื้อหา มี 3 ข้อ เล่นซ้ำได้ จบแล้วกล่าวขอบคุณ เปิดให้ถามคำถาม และกด R เพื่อเปิดแหล่งอ้างอิง">
-  <div class="wrap"><div id="quiz" aria-live="polite"></div></div>
+<!-- 06 ───── สรุป ───── -->
+<section class="slide" id="s-summary" data-title="Summary · Q&amp;A"
+  data-note="สรุปว่า ADC คือขาเข้า พาสัญญาณจากโลกจริงเข้าสู่ CPU ส่วน DAC คือขาออก พาคำสั่งจาก CPU ออกไปคุมอุปกรณ์ จำสองอย่าง บิตมากยิ่งละเอียด และต้องสุ่มเร็วกว่า 2 เท่า จบแล้วขอบคุณและเปิดให้ถาม ปุ่มด้านล่างเก็บไว้เปิดตอนถูกถาม">
+  <div class="wrap">
+    <p class="kicker"><i></i>Summary</p>
+    <h2>สรุป: <span class="grad">ADC ขาเข้า · DAC ขาออก</span></h2>
+    <span class="formula">โลกจริง → ADC → CPU → DAC → อุปกรณ์</span>
+    <div class="grid g2">
+      <div class="card"><h3>📥 ADC</h3><p style="margin:0">สัญญาณจริง → ตัวเลข</p><p class="muted small" style="margin:.2em 0 0">สุ่ม → ปัด → เข้ารหัส</p></div>
+      <div class="card"><h3>📤 DAC</h3><p style="margin:0">ตัวเลข → ไฟฟ้า</p><p class="muted small" style="margin:.2em 0 0">ฟังเพลง · พัดลม · หรี่ไฟ</p></div>
+    </div>
+    <p class="muted small" style="margin:.8em 0 .4em">จำ 2 อย่าง</p>
+    <div class="grid g2">
+      <span class="formula" style="margin:0;text-align:center">บิตมาก = ละเอียดขึ้น</span>
+      <span class="formula" style="margin:0;text-align:center">สุ่ม &gt; 2 × ความถี่สูงสุด</span>
+    </div>
+    <p class="lead" style="margin:.8em 0 .2em">ขอบคุณครับ 🙏 มีคำถามเชิญถามได้เลย</p>
+    <p class="muted small" style="margin:0">อยากรู้ต่อ: <button type="button" class="more" data-detail="nyq" aria-haspopup="dialog">สุ่มช้าไปเกิดอะไร ›</button> &nbsp; <button type="button" class="more" data-detail="board" aria-haspopup="dialog">Uno กับ ESP32 ›</button></p>
+  </div>
 </section>
 
 </main>
 
-<canvas id="fx" aria-hidden="true"></canvas>
-<div id="flash" aria-hidden="true"></div>
 <div id="notes" role="note"></div>
 <div id="refs" role="dialog" aria-label="แหล่งอ้างอิง">
   <b>📚 แหล่งอ้างอิง</b>
@@ -728,21 +643,6 @@ analogWrite(9, power);                         // ออกเป็น PWM</pre
 <ul class="clean"><li><b>ตัวกรอง RC:</b> ตัวต้านทานต่ออนุกรม + ตัวเก็บประจุลง GND ช่วยเกลี่ย PWM ให้เป็นแรงดันเรียบ</li><li>ฟิลเตอร์เดียวกันช่วยทำให้ขั้นบันไดของ DAC เรียบขึ้น</li><li><b>DAC จริง</b> ปล่อยแรงดันตามค่าที่สั่งเลย เช่น ESP32 รุ่นเดิม ขา GPIO25 และ 26</li></ul>
 <pre>dacWrite(25, 128);     // ESP32 รุ่นเดิม: ราว 1.65 V</pre>
 </template>
-<template id="d-flash"><h2 id="mTitle">⚡ Flash ADC</h2>
-<figure class="pic"><svg viewBox="0 0 700 236" role="img" aria-label="แรงดันเข้าถูกเทียบกับตัวเปรียบเทียบสามตัวพร้อมกัน แล้วรวมผลเป็นเลขสองบิต"><text x="50" y="128" class="dt k-c" font-size="18" text-anchor="middle">Vin</text><line x1="74" y1="122" x2="130" y2="122" class="ds k-c" /><line x1="130" y1="52" x2="130" y2="192" class="ds k-c" /><line x1="130" y1="52" x2="250" y2="52" class="ds k-c" /><path d="M250 24 L250 80 L308 52 Z" class="ds k-a" /><text x="190" y="72" class="dt k-m" font-size="12" text-anchor="middle">อ้างอิง 2.4 V</text><line x1="308" y1="52" x2="420" y2="52" class="ds k-m" /><polygon points="420,52 413.0,48.2 413.0,55.8" class="dfill k-m"/><text x="364" y="44" class="dt k-p" font-size="13" text-anchor="middle">ไม่ (0)</text><line x1="130" y1="122" x2="250" y2="122" class="ds k-c" /><path d="M250 94 L250 150 L308 122 Z" class="ds k-a" /><text x="190" y="142" class="dt k-m" font-size="12" text-anchor="middle">อ้างอิง 1.6 V</text><line x1="308" y1="122" x2="420" y2="122" class="ds k-m" /><polygon points="420,122 413.0,118.2 413.0,125.8" class="dfill k-m"/><text x="364" y="114" class="dt k-l" font-size="13" text-anchor="middle">ใช่ (1)</text><line x1="130" y1="192" x2="250" y2="192" class="ds k-c" /><path d="M250 164 L250 220 L308 192 Z" class="ds k-a" /><text x="190" y="212" class="dt k-m" font-size="12" text-anchor="middle">อ้างอิง 0.8 V</text><line x1="308" y1="192" x2="420" y2="192" class="ds k-m" /><polygon points="420,192 413.0,188.2 413.0,195.8" class="dfill k-m"/><text x="364" y="184" class="dt k-l" font-size="13" text-anchor="middle">ใช่ (1)</text><rect x="424" y="30" width="110" height="186" rx="10" class="dbx k-v"/><text x="479" y="121" class="dt k-v" font-size="17" text-anchor="middle">ตัวแปลง</text><text x="479" y="140" class="dt k-m" font-size="12" text-anchor="middle">รวมผลเป็นเลข</text><line x1="540" y1="122" x2="588" y2="122" class="ds k-a" /><polygon points="588,122 581.0,118.2 581.0,125.8" class="dfill k-a"/><rect x="594" y="94" width="76" height="56" rx="10" class="dbx k-a"/><text x="632" y="133" class="dt k-a" font-size="30" text-anchor="middle">10</text></svg><figcaption>ตัวอย่าง 2 บิต: Vin ≈ 2.0 V เทียบ 3 ตัวพร้อมกัน (2² − 1 = 3)</figcaption></figure>
-<p><b>เทียบทุกระดับพร้อมกันในครั้งเดียว</b></p>
-<ul class="clean"><li>ใช้ตัวเปรียบเทียบจำนวนมาก: N บิต ต้องใช้ 2ᴺ − 1 ตัว (8 บิต = 255 ตัว)</li><li>ข้อดี: เร็วมาก</li><li>ข้อเสีย: วงจรใหญ่ กินไฟ ทำให้ละเอียดมากได้ยาก</li><li>ใช้ใน: งานความเร็วสูง เช่น ออสซิลโลสโคป</li></ul>
-</template>
-<template id="d-sar"><h2 id="mTitle">🎯 SAR ADC</h2>
-<figure class="pic"><svg viewBox="0 0 700 236" role="img" aria-label="การทายทีละครึ่งสามรอบของ SAR ADC จนได้คำตอบ 101 เท่ากับ 5"><g opacity="1"><rect x="30" y="20" width="38" height="40" rx="7" class="dbx k-c"/><text x="49" y="46" class="dt k-c" font-size="18" text-anchor="middle">0</text></g><g opacity="1"><rect x="74" y="20" width="38" height="40" rx="7" class="dbx k-c"/><text x="93" y="46" class="dt k-c" font-size="18" text-anchor="middle">1</text></g><g opacity="1"><rect x="118" y="20" width="38" height="40" rx="7" class="dbx k-c"/><text x="137" y="46" class="dt k-c" font-size="18" text-anchor="middle">2</text></g><g opacity="1"><rect x="162" y="20" width="38" height="40" rx="7" class="dbx k-c"/><text x="181" y="46" class="dt k-c" font-size="18" text-anchor="middle">3</text></g><g opacity="1"><rect x="206" y="20" width="38" height="40" rx="7" class="dbx k-a"/><text x="225" y="46" class="dt k-a" font-size="18" text-anchor="middle">4</text></g><g opacity="1"><rect x="250" y="20" width="38" height="40" rx="7" class="dbx k-c"/><text x="269" y="46" class="dt k-c" font-size="18" text-anchor="middle">5</text></g><g opacity="1"><rect x="294" y="20" width="38" height="40" rx="7" class="dbx k-c"/><text x="313" y="46" class="dt k-c" font-size="18" text-anchor="middle">6</text></g><g opacity="1"><rect x="338" y="20" width="38" height="40" rx="7" class="dbx k-c"/><text x="357" y="46" class="dt k-c" font-size="18" text-anchor="middle">7</text></g><text x="396" y="46" class="dt k-l" font-size="15" text-anchor="start">มากกว่าหรือเท่ากับ 4? ใช่ → 1</text><g opacity="0.28"><rect x="30" y="82" width="38" height="40" rx="7" class="dbx k-m"/><text x="49" y="108" class="dt k-m" font-size="18" text-anchor="middle">0</text></g><g opacity="0.28"><rect x="74" y="82" width="38" height="40" rx="7" class="dbx k-m"/><text x="93" y="108" class="dt k-m" font-size="18" text-anchor="middle">1</text></g><g opacity="0.28"><rect x="118" y="82" width="38" height="40" rx="7" class="dbx k-m"/><text x="137" y="108" class="dt k-m" font-size="18" text-anchor="middle">2</text></g><g opacity="0.28"><rect x="162" y="82" width="38" height="40" rx="7" class="dbx k-m"/><text x="181" y="108" class="dt k-m" font-size="18" text-anchor="middle">3</text></g><g opacity="1"><rect x="206" y="82" width="38" height="40" rx="7" class="dbx k-c"/><text x="225" y="108" class="dt k-c" font-size="18" text-anchor="middle">4</text></g><g opacity="1"><rect x="250" y="82" width="38" height="40" rx="7" class="dbx k-c"/><text x="269" y="108" class="dt k-c" font-size="18" text-anchor="middle">5</text></g><g opacity="1"><rect x="294" y="82" width="38" height="40" rx="7" class="dbx k-a"/><text x="313" y="108" class="dt k-a" font-size="18" text-anchor="middle">6</text></g><g opacity="1"><rect x="338" y="82" width="38" height="40" rx="7" class="dbx k-c"/><text x="357" y="108" class="dt k-c" font-size="18" text-anchor="middle">7</text></g><text x="396" y="108" class="dt k-p" font-size="15" text-anchor="start">มากกว่าหรือเท่ากับ 6? ไม่ → 0</text><g opacity="0.28"><rect x="30" y="144" width="38" height="40" rx="7" class="dbx k-m"/><text x="49" y="170" class="dt k-m" font-size="18" text-anchor="middle">0</text></g><g opacity="0.28"><rect x="74" y="144" width="38" height="40" rx="7" class="dbx k-m"/><text x="93" y="170" class="dt k-m" font-size="18" text-anchor="middle">1</text></g><g opacity="0.28"><rect x="118" y="144" width="38" height="40" rx="7" class="dbx k-m"/><text x="137" y="170" class="dt k-m" font-size="18" text-anchor="middle">2</text></g><g opacity="0.28"><rect x="162" y="144" width="38" height="40" rx="7" class="dbx k-m"/><text x="181" y="170" class="dt k-m" font-size="18" text-anchor="middle">3</text></g><g opacity="1"><rect x="206" y="144" width="38" height="40" rx="7" class="dbx k-c"/><text x="225" y="170" class="dt k-c" font-size="18" text-anchor="middle">4</text></g><g opacity="1"><rect x="250" y="144" width="38" height="40" rx="7" class="dbx k-a"/><text x="269" y="170" class="dt k-a" font-size="18" text-anchor="middle">5</text></g><g opacity="0.28"><rect x="294" y="144" width="38" height="40" rx="7" class="dbx k-m"/><text x="313" y="170" class="dt k-m" font-size="18" text-anchor="middle">6</text></g><g opacity="0.28"><rect x="338" y="144" width="38" height="40" rx="7" class="dbx k-m"/><text x="357" y="170" class="dt k-m" font-size="18" text-anchor="middle">7</text></g><text x="396" y="170" class="dt k-l" font-size="15" text-anchor="start">มากกว่าหรือเท่ากับ 5? ใช่ → 1</text><text x="206" y="224" class="dt k-a" font-size="19" text-anchor="middle">คำตอบ: 101 = 5</text></svg></figure>
-<p><b>ทายทีละครึ่ง</b> เหมือนเกมทายตัวเลข ได้คำตอบทีละบิต</p>
-<ul class="clean"><li>หาค่า 5 ใน 0–7: มากกว่าหรือเท่ากับ 4 ไหม → ใช่ (<b>1</b>)</li><li>มากกว่าหรือเท่ากับ 6 ไหม → ไม่ (<b>0</b>)</li><li>มากกว่าหรือเท่ากับ 5 ไหม → ใช่ (<b>1</b>) → ได้ <b>101</b> = 5</li><li>สมดุลทั้งความเร็ว ความละเอียด และการกินไฟ จึงใช้ในไมโครคอนโทรลเลอร์</li></ul>
-</template>
-<template id="d-sd"><h2 id="mTitle">🎚 Sigma-Delta ADC</h2>
-<figure class="pic"><svg viewBox="0 0 700 164" role="img" aria-label="บิต 0 และ 1 จำนวนมากถูกเฉลี่ยเป็นค่าละเอียด 0.75"><text x="170" y="20" class="dt k-c" font-size="15" text-anchor="middle">สุ่มถี่มาก ได้ 0/1 ต่อเนื่อง</text><rect x="20" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="27.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><rect x="39" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="46.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><rect x="58" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="65.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><rect x="77" y="90" width="15" height="14" rx="3" class="dbx k-m"/><text x="84.5" y="124" class="dt k-m" font-size="13" text-anchor="middle">0</text><rect x="96" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="103.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><rect x="115" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="122.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><rect x="134" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="141.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><rect x="153" y="90" width="15" height="14" rx="3" class="dbx k-m"/><text x="160.5" y="124" class="dt k-m" font-size="13" text-anchor="middle">0</text><rect x="172" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="179.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><rect x="191" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="198.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><rect x="210" y="90" width="15" height="14" rx="3" class="dbx k-m"/><text x="217.5" y="124" class="dt k-m" font-size="13" text-anchor="middle">0</text><rect x="229" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="236.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><rect x="248" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="255.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><rect x="267" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="274.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><rect x="286" y="90" width="15" height="14" rx="3" class="dbx k-m"/><text x="293.5" y="124" class="dt k-m" font-size="13" text-anchor="middle">0</text><rect x="305" y="42" width="15" height="62" rx="3" class="dbx k-c"/><text x="312.5" y="124" class="dt k-c" font-size="13" text-anchor="middle">1</text><line x1="334" y1="75" x2="374" y2="75" class="ds k-m" /><polygon points="374,75 367.0,71.2 367.0,78.8" class="dfill k-m"/><rect x="380" y="46" width="120" height="58" rx="10" class="dbx k-v"/><text x="440" y="73" class="dt k-v" font-size="17" text-anchor="middle">เฉลี่ย</text><text x="440" y="92" class="dt k-m" font-size="12" text-anchor="middle">ตัวกรองดิจิทัล</text><line x1="506" y1="75" x2="546" y2="75" class="ds k-a" /><polygon points="546,75 539.0,71.2 539.0,78.8" class="dfill k-a"/><rect x="552" y="40" width="128" height="70" rx="10" class="dbx k-a"/><text x="616" y="72" class="dt k-a" font-size="26" text-anchor="middle">0.75</text><text x="616" y="96" class="dt k-m" font-size="12" text-anchor="middle">ของช่วงเต็ม</text><text x="350" y="154" class="dt k-m" font-size="14" text-anchor="middle">มีเลข 1 อยู่ 12 จาก 16 ตัว → 12 ÷ 16 = 0.75</text></svg><figcaption>ภาพย่อแบบง่าย</figcaption></figure>
-<p><b>สุ่มถี่มาก ๆ แล้วเฉลี่ย</b> ให้ได้ค่าที่ละเอียด</p>
-<ul class="clean"><li>ข้อดี: ละเอียดมาก ทนสัญญาณรบกวนได้ดี</li><li>ข้อเสีย: ได้ผลลัพธ์ช้ากว่า</li><li>ใช้ใน: เครื่องชั่งดิจิทัล เครื่องมือวัด งานเสียง</li></ul>
-</template>
 <template id="d-board"><h2 id="mTitle">🔧 Arduino Uno กับ ESP32</h2>
 <figure class="pic"><svg viewBox="0 0 700 200" role="img" aria-label="Arduino Uno รับแรงดันได้ถึง 5 โวลต์ ความละเอียด 10 บิต ส่วน ESP32 ประมาณ 3.3 โวลต์ ความละเอียด 12 บิต"><rect x="30" y="20" width="150" height="92" rx="12" class="dbx k-c"/><rect x="75" y="42" width="60" height="36" rx="5" class="dbx k-m"/><rect x="40" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="55" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="70" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="85" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="100" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="115" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="130" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="145" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="160" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="18" y="40" width="24" height="30" rx="3" class="dbx k-m"/><text x="105" y="134" class="dt k-c" font-size="17" text-anchor="middle">Uno · 10 บิต</text><rect x="204" y="20" width="46" height="150" rx="6" class="dbx k-c"/><text x="227" y="190" class="dt k-c" font-size="14" text-anchor="middle">0–5 V</text><line x1="350" y1="10" x2="350" y2="190" class="ds k-m" stroke-dasharray="4 8"/><rect x="384" y="20" width="150" height="92" rx="12" class="dbx k-v"/><rect x="429" y="42" width="60" height="36" rx="5" class="dbx k-m"/><rect x="394" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="409" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="424" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="439" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="454" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="469" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="484" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="499" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="514" y="92" width="8" height="12" rx="2" class="dbx k-a"/><rect x="372" y="40" width="24" height="30" rx="3" class="dbx k-m"/><text x="459" y="134" class="dt k-v" font-size="17" text-anchor="middle">ESP32 · 12 บิต</text><rect x="562" y="71" width="46" height="99" rx="6" class="dbx k-v"/><text x="585" y="190" class="dt k-v" font-size="14" text-anchor="middle">0–3.3 V</text><line x1="544" y1="71" x2="640" y2="71" class="ds k-p" stroke-dasharray="6 4"/><text x="646" y="76" class="dt k-p" font-size="13" text-anchor="start">ห้ามเกิน</text></svg></figure>
 <ul class="clean"><li><b>Uno:</b> ADC 10 บิต ช่วง 0–5 V → ค่า 0–1023</li><li><b>ESP32:</b> ADC 12 บิต ช่วงประมาณ 0–3.3 V → ค่า 0–4095</li><li>อย่าป้อนแรงดันเกินช่วงของบอร์ด โดยเฉพาะ ESP32</li><li>ใช้ Wi-Fi บน ESP32 รุ่นเดิม ให้เลือกขา ADC1</li><li>ค่าจาก ADC ของ ESP32 แกว่งได้ ให้อ่านหลายครั้งแล้วเฉลี่ย</li></ul>
@@ -754,7 +654,7 @@ int value = sum / 16;</pre>
   <button id="bHome" aria-label="กลับหน้าแรก" title="หน้าแรก (Home)">🏠</button>
   <button id="prev" aria-label="สไลด์ก่อนหน้า">◀</button>
   <button id="next" aria-label="สไลด์ถัดไป">▶</button>
-  <span id="count">1 / 8</span>
+  <span id="count">1 / 6</span>
   <div id="dots" role="tablist" aria-label="เลือกสไลด์"></div>
   <button id="bRefs" aria-label="แหล่งอ้างอิง (R)" title="แหล่งอ้างอิง (R)">📚</button>
   <button id="bNotes" aria-label="โน้ตผู้พูด (N)" title="โน้ตผู้พูด (N)">📝</button>
@@ -905,19 +805,15 @@ const fan = { angle: 0, last: 0 };
 function dacFrame(t){
   const { ctx, w, h } = fit($('#cDac')); ctx.clearRect(0, 0, w, h);
   const code = +$('#dacR').value, k = code/256;
-  $('#dacV').textContent = code; $('#dacBits').textContent = bin(code, 8); $('#dacVolt').textContent = (k*3.3).toFixed(2) + ' V';
+  $('#dacV').textContent = code;
   const dt = clamp(t - fan.last, 0, 50); fan.last = t; fan.angle = (fan.angle + dt*k*0.018) % TAU;
   const fs = Math.max(11, Math.round(h*0.052));
   const text = (txt, x, y, color) => { ctx.font = `600 ${fs}px ${col.disp}`; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x, y); ctx.textAlign = 'start'; };
-  // แรงดันออกแบบขั้นบันได: ความสูงตามค่าที่สั่ง
-  const x0 = w*0.05, x1 = w*0.46, y0 = h*0.80, y1 = h*0.14, Y = v => y0 - v*(y0-y1);
-  ctx.strokeStyle = col.line; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
-  ctx.setLineDash([3, 6]); ctx.beginPath(); ctx.moveTo(x0, Y(1)); ctx.lineTo(x1, Y(1)); ctx.stroke(); ctx.setLineDash([]);
-  const steps = 8, sw = (x1-x0)/steps;
-  ctx.beginPath(); ctx.moveTo(x0, y0);
-  for (let i=0;i<steps;i++){ const v = k*Math.min(1, (i+1)/5); ctx.lineTo(x0 + i*sw, Y(v)); ctx.lineTo(x0 + (i+1)*sw, Y(v)); }
-  glowStroke(ctx, col.amber, 3, 14);
-  text('3.3 V', x0 + fs*1.6, y1 - fs*0.7, col.muted); text('แรงดันออกจาก DAC', (x0+x1)/2, h*0.91, col.amber);
+  // แท่งไฟที่ออกจาก DAC: ความสูงตามตัวเลขที่สั่ง
+  const bx = w*0.17, bw = w*0.14, y0 = h*0.80, y1 = h*0.14, bh = k*(y0-y1);
+  ctx.strokeStyle = col.line; ctx.lineWidth = 2; ctx.strokeRect(bx, y1, bw, y0 - y1);
+  ctx.fillStyle = col.amber; ctx.fillRect(bx, y0 - bh, bw, bh);
+  text('ไฟที่ออกจาก DAC', bx + bw/2, h*0.91, col.amber);
   // พัดลม (มอเตอร์)
   const fx0 = w*0.63, cy = h*0.45, R = Math.min(w*0.11, h*0.27);
   ctx.strokeStyle = col.cyan; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(fx0, cy, R*1.12, 0, TAU); ctx.stroke();
@@ -998,103 +894,6 @@ function stepsPlay(){
   stepTimer = setInterval(() => { stepLayer++; drawSteps(); if (stepLayer >= 3) stepsStop(); }, 1400);
 }
 
-/* ───────────── Lab 2: Aliasing ───────────── */
-function drawAlias(){
-  const { ctx, w, h } = fit($('#cAlias')); ctx.clearRect(0, 0, w, h);
-  const f = +$('#fA').value, fs = +$('#fsA').value;
-  $('#fAV').textContent = f; $('#fsAV').textContent = fs;
-  const pad = { l:10, r:10, t:14, b:14 };
-  const X = t => pad.l + t*(w-pad.l-pad.r), Y = v => h/2 - v*(h/2-pad.t-4);
-  const k = Math.round(f/fs), fa = f - k*fs, aliased = fs <= 2*f;
-  if (aliased){
-    ctx.setLineDash([8,6]); ctx.beginPath();
-    for (let i=0;i<=1000;i++){ const t=i/1000, y=Y(Math.sin(TAU*fa*t)); i ? ctx.lineTo(X(t), y) : ctx.moveTo(X(t), y); }
-    glowStroke(ctx, col.pink, 3, 14); ctx.setLineDash([]);
-  }
-  ctx.beginPath(); for (let i=0;i<=2000;i++){ const t=i/2000, y=Y(Math.sin(TAU*f*t)); i ? ctx.lineTo(X(t), y) : ctx.moveTo(X(t), y); }
-  glowStroke(ctx, col.cyan, 2, 10);
-  for (let n=0;n<=fs;n++){ const t=n/fs; dot(ctx, X(t), Y(Math.sin(TAU*f*t)), 4.8, col.amber, 12); }
-  const st = $('#statAlias');
-  if (fs > 2*f){ st.className = 'status ok'; st.textContent = `✔ สุ่ม ${fs} ครั้ง/วินาที มากกว่า 2 × ${f} = ${2*f} → สุ่มพอ ได้สัญญาณครบ`; }
-  else if (fs === 2*f){ st.className = 'status warn'; st.textContent = '⚠ สุ่มได้แค่ 2 เท่าพอดี ยังไม่พอ ต้องมากกว่า 2 เท่า'; }
-  else { st.className = 'status bad'; st.textContent = `✖ Aliasing! สัญญาณจริง ${f} Hz แต่ไมโครคอนโทรลเลอร์เห็นเป็น ${Math.abs(fa)} Hz (สุ่ม ${fs} น้อยกว่า 2 × ${f} = ${2*f})`; }
-  syncRanges();
-}
-
-/* ───────────── Lab 3: Sound Lab ───────────── */
-const snd = { fs: 8000, bits: 16, aa: false, ctx: null, src: null, playing: false, t0: 0, dur: 4, f0: 200, f1: 10000, raf: 0 };
-const foldHz = (f, fs) => Math.abs(f - Math.round(f/fs)*fs);
-function sndDraw(){
-  const { ctx, w, h } = fit($('#cSnd')); ctx.clearRect(0, 0, w, h);
-  const pad = { l:52, r:14, t:16, b:28 }, FM = 10000;
-  const X = u => pad.l + u*(w-pad.l-pad.r), Y = f => h-pad.b - f/FM*(h-pad.t-pad.b);
-  ctx.font = `500 11px ${col.mono}`; ctx.fillStyle = col.faint; ctx.strokeStyle = col.line; ctx.lineWidth = 1;
-  [0, 2500, 5000, 7500, 10000].forEach(f => { ctx.beginPath(); ctx.moveTo(pad.l, Y(f)); ctx.lineTo(w-pad.r, Y(f)); ctx.stroke(); ctx.fillText(f >= 1000 ? (f/1000)+'k' : f, 8, Y(f)+4); });
-  ctx.fillText('0 s', pad.l, h-8); ctx.fillText(snd.dur + ' s', w-pad.r-26, h-8);
-  const nyq = snd.fs/2;
-  if (nyq < FM){
-    ctx.setLineDash([7,6]); ctx.beginPath(); ctx.moveTo(pad.l, Y(nyq)); ctx.lineTo(w-pad.r, Y(nyq)); glowStroke(ctx, col.amber, 1.8, 8); ctx.setLineDash([]);
-    ctx.fillStyle = col.amber; ctx.font = `600 11px ${col.mono}`; ctx.fillText('ขีดจำกัด (Nyquist) = ' + fmtHz(nyq), pad.l+8, Y(nyq)-6);
-  }
-  const fAt = u => snd.f0 + (snd.f1 - snd.f0)*u;
-  ctx.beginPath(); ctx.moveTo(X(0), Y(snd.f0)); ctx.lineTo(X(1), Y(snd.f1)); glowStroke(ctx, col.cyan, 2.4, 10);
-  const cut = snd.aa ? 0.94*nyq : Infinity;
-  ctx.beginPath(); let pen = false;
-  for (let i=0;i<=600;i++){
-    const u = i/600, f = fAt(u);
-    if (f > cut){ pen = false; continue; }
-    const fa = foldHz(f, snd.fs); if (!pen){ ctx.moveTo(X(u), Y(fa)); pen = true; } else ctx.lineTo(X(u), Y(fa));
-  }
-  glowStroke(ctx, col.pink, 3.6, 16);
-  if (snd.playing && snd.ctx){
-    const u = clamp((snd.ctx.currentTime - snd.t0)/snd.dur, 0, 1), f = fAt(u);
-    ctx.strokeStyle = col.ink; ctx.globalAlpha = .6; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(u), pad.t); ctx.lineTo(X(u), h-pad.b); ctx.stroke(); ctx.globalAlpha = 1;
-    if (!(f > cut)) dot(ctx, X(u), Y(foldHz(f, snd.fs)), 7, col.pink, 22);
-    dot(ctx, X(u), Y(f), 5, col.cyan, 14);
-  }
-}
-function sndUi(){
-  $$('[data-sfs]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.sfs === snd.fs));
-  $$('[data-sbits]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.sbits === snd.bits));
-  $('#sAA').checked = snd.aa;
-  const nyq = snd.fs/2, tHit = (nyq - snd.f0)/(snd.f1 - snd.f0)*snd.dur;
-  let msg = nyq >= snd.f1 ? `สุ่ม ${fmtHz(snd.fs)} เร็วพอสำหรับเสียงนี้ (ขีดจำกัด ${fmtHz(nyq)} มากกว่า 10 kHz) → เสียงไม่เพี้ยน`
-    : snd.aa ? `ที่ประมาณวินาทีที่ ${tHit.toFixed(1)} เสียงสูงเกินขีดจำกัด (${fmtHz(nyq)}) → ฟิลเตอร์ตัดทิ้ง จึงเงียบแทนที่จะเพี้ยน`
-    : `ที่ประมาณวินาทีที่ ${tHit.toFixed(1)} เสียงสูงเกินขีดจำกัด (${fmtHz(nyq)}) แล้วจะได้ยินเสียง "วกกลับลง" ทั้งที่จริงสูงขึ้นเรื่อย ๆ`;
-  msg += ` · ${snd.bits} บิต = ${(2**snd.bits).toLocaleString()} ระดับ`;
-  $('#sInfo').textContent = msg;
-  $('#sPlay').textContent = snd.playing ? '■ หยุดเสียง' : '▶ เล่นเสียงกวาดความถี่';
-}
-function sndStop(){
-  cancelAnimationFrame(snd.raf);
-  if (snd.src){ try { snd.src.onended = null; snd.src.stop(); } catch(e){} snd.src = null; }
-  snd.playing = false; if ($('#sPlay')) { sndUi(); sndDraw(); }
-}
-function sndPlay(){
-  if (snd.playing){ sndStop(); return; }
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) throw new Error('ไม่รองรับ Web Audio');
-    snd.ctx = snd.ctx || new AC(); if (snd.ctx.state === 'suspended') snd.ctx.resume();
-    const sr = snd.ctx.sampleRate, fs = snd.fs, N = Math.floor(snd.dur*fs), k = 2**(snd.bits-1);
-    const x = new Float32Array(N);
-    for (let n=0;n<N;n++){
-      const t = n/fs, f = snd.f0 + (snd.f1 - snd.f0)*t/snd.dur;                 // ความถี่ขณะนั้น
-      const ph = TAU*(snd.f0*t + (snd.f1 - snd.f0)*t*t/(2*snd.dur));              // เฟสของสัญญาณกวาดความถี่
-      const a = snd.aa ? clamp((0.5*fs - f)/(0.06*fs), 0, 1) : 1;                // anti-aliasing: ตัดความถี่เกิน fs/2
-      x[n] = clamp(Math.round(a*0.9*Math.sin(ph)*k)/k, -1, (k-1)/k);             // quantization N บิต
-    }
-    const M = Math.floor(snd.dur*sr), buf = snd.ctx.createBuffer(1, M, sr), out = buf.getChannelData(0);
-    for (let j=0;j<M;j++) out[j] = x[Math.min(N-1, Math.floor(j*fs/sr))];       // DAC แบบ zero-order hold
-    const fade = Math.floor(.015*sr); for (let i=0;i<fade;i++){ out[i] *= i/fade; out[M-1-i] *= i/fade; }
-    const src = snd.ctx.createBufferSource(); src.buffer = buf;
-    const g = snd.ctx.createGain(); g.gain.value = 0.2; src.connect(g); g.connect(snd.ctx.destination);
-    src.onended = () => { if (snd.src === src){ snd.src = null; snd.playing = false; sndUi(); sndDraw(); } };
-    snd.src = src; snd.t0 = snd.ctx.currentTime; snd.playing = true; src.start();
-    const loop = () => { if (!snd.playing) return; sndDraw(); snd.raf = requestAnimationFrame(loop); };
-    sndUi(); loop();
-  } catch (e) { snd.playing = false; $('#sInfo').textContent = 'เล่นเสียงไม่ได้: ' + e.message; }
-}
-
 /* ───────────── Lab 5: ภาพ — บิตต่อช่องสี ───────────── */
 const IW = 800, IH = 450, img = { orig: null, qc: document.createElement('canvas'), split: .5, bits: 3, ready: false };
 function imgBuild(){
@@ -1136,177 +935,6 @@ function imgDraw(){
 }
 function imgPointer(e){ const r = $('#cImg').getBoundingClientRect(); img.split = clamp((e.clientX - r.left)/r.width, 0, 1); imgDraw(); }
 
-/* ───────────── เสียง/คอนเฟตติ (เกม) ───────────── */
-const sfx = { ctx: null, on: true };
-function beep(freq, dur = .12, type = 'sine', vol = .08, delay = 0){
-  if (!sfx.on) return;
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    sfx.ctx = sfx.ctx || new AC(); const c = sfx.ctx; if (c.state === 'suspended') c.resume();
-    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + delay;
-    o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + .03);
-  } catch (e) {}
-}
-const sounds = {
-  start: () => [523, 659, 784].forEach((f, i) => beep(f, .14, 'triangle', .08, i*.08)),
-  ok:    () => { beep(660, .12, 'triangle', .09); beep(990, .22, 'triangle', .09, .1); },
-  bad:   () => beep(170, .3, 'sawtooth', .06),
-  win:   () => [523, 659, 784, 1047, 1319].forEach((f, i) => beep(f, .2, 'triangle', .09, i*.09))
-};
-const fx = { cv: $('#fx'), ps: [], raf: 0 };
-function fxLoop(){
-  const c = fx.cv, d = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight;
-  if (c.width !== Math.round(W*d) || c.height !== Math.round(H*d)){ c.width = Math.round(W*d); c.height = Math.round(H*d); }
-  const ctx = c.getContext('2d'); ctx.setTransform(d,0,0,d,0,0); ctx.clearRect(0, 0, W, H);
-  fx.ps = fx.ps.filter(p => p.life > 0 && p.y < H + 40);
-  fx.ps.forEach(p => {
-    p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.life -= .011; p.rot += p.vr;
-    ctx.save(); ctx.globalAlpha = clamp(p.life*1.6, 0, 1); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c; ctx.fillRect(-p.r, -p.r/2, p.r*2, p.r); ctx.restore();
-  });
-  if (fx.ps.length) fx.raf = requestAnimationFrame(fxLoop); else { fx.raf = 0; ctx.clearRect(0, 0, W, H); }
-}
-function burst(x, y, n = 44){
-  if (reduceMotion) return;
-  const cs = [col.cyan, col.amber, col.pink, col.lime, col.violet];
-  for (let i=0;i<n;i++){ const a = Math.random()*TAU, s = 3 + Math.random()*8;
-    fx.ps.push({ x, y, vx: Math.cos(a)*s, vy: Math.sin(a)*s - 5, g: .24, life: 1, r: 3 + Math.random()*4, c: cs[i % cs.length], rot: Math.random()*TAU, vr: (Math.random()-.5)*.4 }); }
-  if (!fx.raf) fx.raf = requestAnimationFrame(fxLoop);
-}
-function rain(){
-  if (reduceMotion) return;
-  const cs = [col.cyan, col.amber, col.pink, col.lime, col.violet];
-  for (let i=0;i<150;i++) fx.ps.push({ x: Math.random()*innerWidth, y: -20 - Math.random()*innerHeight*.5, vx: (Math.random()-.5)*2, vy: 2 + Math.random()*3, g: .05, life: 1.6, r: 3 + Math.random()*4, c: cs[i % cs.length], rot: Math.random()*TAU, vr: (Math.random()-.5)*.3 });
-  if (!fx.raf) fx.raf = requestAnimationFrame(fxLoop);
-}
-
-/* ───────────── ควิซ ───────────── */
-const Q = [
- {d:1,q:'ADC ทำหน้าที่อะไร?',c:['แปลงสัญญาณแอนะล็อกเป็นตัวเลข','ชาร์จแบตเตอรี่','ทำให้พัดลมเย็นขึ้น','ปิดคอมพิวเตอร์'],e:'ADC = Analog to Digital แปลงสัญญาณจากเซนเซอร์เป็นตัวเลขให้ CPU เข้าใจ'},
- {d:1,q:'DAC แปลงอะไรเป็นอะไร?',c:['ตัวเลขเป็นแรงดันไฟฟ้า','น้ำเป็นไฟ','รูปภาพเป็นกระดาษ','เสียงเป็นกลิ่น'],e:'DAC = Digital to Analog แปลงตัวเลขจาก CPU เป็นแรงดันไปคุมอุปกรณ์'},
- {d:1,q:'ถ้าอยากวัดอุณหภูมิ ต้องใช้อะไร?',c:['เซนเซอร์อุณหภูมิ เช่น LM35','ลำโพง','พัดลม','หลอดไฟ'],e:'LM35 วัดอุณหภูมิแล้วส่งแรงดันออกมา จากนั้น ADC แปลงเป็นตัวเลข'}
-];
-const TIME = [0, 20];
-const RANKS = [
-  { min:3, t:'👑 ADC Grandmaster', s:'ถูกครบทุกข้อ เก่งมาก!' },
-  { min:2, t:'⚡ เกือบเต็มแล้ว', s:'ถูกเกือบหมด อีกนิดเดียว!' },
-  { min:0, t:'🌱 มือใหม่สาย Analog', s:'กลับไปดูสไลด์อีกรอบแล้วมาล้างตา!' }
-];
-const qz = $('#quiz');
-const S = { state:'intro', list:[], i:0, score:0, lives:3, streak:0, correct:0, ll:{ fifty:true, time:true }, left:0, total:0, last:0, timer:0, choices:[], hidden:[], picked:-1, gain:0, why:'', prevBest:0, isBest:false };
-const shuffle = a => { for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const best = () => +(store.get('adcquest-best') || 0);
-const hearts = n => '❤'.repeat(n) + '<span class="off">' + '♡'.repeat(3-n) + '</span>';
-const RING = 2*Math.PI*19;
-const sfxBtn = () => `<button class="btn sfx" data-act="sfx" aria-label="เปิด/ปิดเสียง">${sfx.on ? '🔊' : '🔇'}</button>`;
-
-function quizRender(){
-  if (S.state === 'intro'){
-    qz.innerHTML = `<div class="card" style="text-align:center;padding:clamp(20px,3vw,44px)">
-      <p class="kicker" style="justify-content:center"><i></i>Mini-game</p><h2 style="font-size:clamp(2.4rem,6vw,4.4rem)">ADC <span class="grad">Quest</span></h2>
-      <p class="lead" style="margin:0 auto">ตอบ <b>3 ข้อ</b> ง่าย ๆ · มี <b>3 หัวใจ</b> ตอบผิดหรือหมดเวลาเสียหัวใจ 1 ดวง</p>
-      <p class="muted small">ตอบเร็ว = โบนัสเวลา · ตอบถูกติดกัน = ตัวคูณคะแนน · ช่วยเหลือ: <b>50:50</b> และ <b>+10 วินาที</b> (อย่างละ 1 ครั้ง)<br>เลือกคำตอบด้วยเมาส์ หรือกดปุ่ม <kbd>1</kbd>–<kbd>4</kbd></p>
-      <p class="muted small">คะแนนสูงสุดในเครื่องนี้: <b class="mono" style="color:var(--amber)">${best()}</b></p>
-      <div class="row" style="justify-content:center"><button class="btn primary big" data-act="start">▶ เริ่มเกม</button>${sfxBtn()}</div></div>`;
-  } else if (S.state === 'asking' || S.state === 'feedback'){
-    const q = S.list[S.i], fb = S.state === 'feedback', mult = 1 + 0.2*Math.min(S.streak, 5);
-    qz.innerHTML = `<div class="hud"><span class="small mono">ข้อ ${S.i+1} / ${S.list.length} <span class="diff d${q.d}">${['','ง่าย','กลาง','ยาก'][q.d]}</span></span>
-        <span class="hearts" aria-label="หัวใจ ${S.lives} ดวง">${hearts(S.lives)}</span>
-        <span class="st ${S.streak >= 2 ? 'hot' : ''}">🔥 ×${mult.toFixed(1)}</span><span class="sc" id="qScore">${S.score}</span>${sfxBtn()}</div>
-      <div class="qhead"><div class="ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg ${S.left < 5 ? 'low' : ''}" id="qRing" cx="22" cy="22" r="19" stroke-dasharray="${RING}" stroke-dashoffset="${RING*(1 - S.left/S.total)}"/></svg><b id="qSec">${Math.ceil(S.left)}</b></div>
-        <div class="qtext">${q.q}</div></div>
-      <div class="choices">${S.choices.map((c, k) => {
-        let cls = 'choice';
-        if (S.hidden.includes(k)) cls += ' gone';
-        if (fb){ if (c.ok) cls += ' right'; else if (k === S.picked) cls += ' wrong'; else cls += ' dim'; }
-        return `<button class="${cls}" data-act="pick" data-k="${k}" ${fb ? 'disabled' : ''}><kbd>${k+1}</kbd><span>${c.t}</span></button>`; }).join('')}</div>
-      ${fb ? `<div class="explain ${S.gain > 0 ? 'good' : 'bad'}"><b>${S.why}</b><br>${q.e}</div>
-        <p style="text-align:right;margin-top:.8em"><button class="btn primary" data-act="next">${(S.lives <= 0 || S.i+1 >= S.list.length) ? 'ดูผลคะแนน ▶' : 'ข้อต่อไป ▶'}</button> <span class="muted small">(Enter / Space)</span></p>`
-      : `<div class="row" style="margin-top:.9em"><button class="btn" data-act="fifty" ${S.ll.fifty ? '' : 'disabled'}>✂ 50:50</button><button class="btn" data-act="time" ${S.ll.time ? '' : 'disabled'}>⏱ +10 วินาที</button></div>`}`;
-  } else {
-    const rank = RANKS.find(r => S.correct >= r.min);
-    qz.innerHTML = `<div class="card" style="text-align:center;padding:clamp(20px,3vw,44px)">
-      <p class="kicker" style="justify-content:center"><i></i>${S.lives <= 0 ? 'หมดหัวใจ — เกมจบ' : 'จบเกม'}</p>
-      <div class="big">${S.score}</div><p class="muted">คะแนนรวม ${S.isBest ? '· 🎉 สถิติใหม่!' : '· สถิติเดิม ' + S.prevBest}</p>
-      <h2 style="margin:.3em 0">${rank.t}</h2><p class="lead" style="margin:0 auto">${rank.s}</p>
-      <p>ตอบถูก <b class="mono" style="color:var(--lime)">${S.correct}</b> / ${S.list.length} ข้อ</p>
-      <div class="row" style="justify-content:center"><button class="btn primary big" data-act="start">↻ เล่นอีกครั้ง</button>${sfxBtn()}</div></div>`;
-  }
-}
-function quizStart(){
-  Object.assign(S, { list: [...Q], i:0, score:0, lives:3, streak:0, correct:0, ll:{ fifty:true, time:true } });
-  sounds.start(); quizAsk();
-}
-function quizAsk(){
-  const q = S.list[S.i];
-  S.choices = shuffle(q.c.map((t, k) => ({ t, ok: k === 0 })));
-  S.hidden = []; S.picked = -1; S.total = S.left = TIME[q.d]; S.state = 'asking';
-  quizRender(); timerStart();
-}
-function timerStop(){ clearInterval(S.timer); S.timer = 0; }
-function timerStart(){
-  timerStop(); S.last = performance.now();
-  S.timer = setInterval(() => {
-    const now = performance.now(); S.left -= (now - S.last)/1000; S.last = now;
-    if (S.left <= 0){ S.left = 0; quizAnswer(-1); return; }
-    const r = $('#qRing'); if (r){ r.setAttribute('stroke-dashoffset', RING*(1 - S.left/S.total)); r.classList.toggle('low', S.left < 5); }
-    const s = $('#qSec'); if (s) s.textContent = Math.ceil(S.left);
-  }, 100);
-}
-function quizAnswer(k){
-  if (S.state !== 'asking') return;
-  timerStop();
-  const q = S.list[S.i], ok = k >= 0 && S.choices[k].ok;
-  S.picked = k; S.state = 'feedback';
-  if (ok){
-    const mult = 1 + 0.2*Math.min(S.streak, 5);
-    S.gain = Math.round((100*q.d + 10*Math.ceil(S.left))*mult);
-    S.score += S.gain; S.streak++; S.correct++; S.why = `✔ ถูกต้อง! +${S.gain} คะแนน`;
-  } else {
-    S.gain = 0; S.streak = 0; S.lives--; S.why = k < 0 ? '⏰ หมดเวลา! เสียหัวใจ 1 ดวง' : '✖ ยังไม่ถูก เสียหัวใจ 1 ดวง';
-  }
-  quizRender();
-  const el = k >= 0 ? $$('.choice', qz)[k] : null;
-  if (ok){
-    sounds.ok();
-    if (el){ const r = el.getBoundingClientRect(), qr = qz.getBoundingClientRect();
-      burst(r.left + r.width/2, r.top + r.height/2, 46);
-      const pop = document.createElement('div'); pop.className = 'popscore'; pop.textContent = '+' + S.gain; pop.style.left = (r.left - qr.left + r.width/2 - 30) + 'px'; pop.style.top = (r.top - qr.top) + 'px'; qz.appendChild(pop); setTimeout(() => pop.remove(), 1200); }
-  } else {
-    sounds.bad(); const fl = $('#flash'); fl.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => fl.classList.remove('on')));
-  }
-}
-function quizNext(){
-  if (S.state !== 'feedback') return;
-  if (S.lives <= 0 || S.i+1 >= S.list.length){
-    S.prevBest = best(); S.isBest = S.score > S.prevBest;           // บันทึกสถิติครั้งเดียวตอนจบเกม
-    if (S.isBest) store.set('adcquest-best', String(S.score));
-    S.state = 'result'; quizRender();
-    if (S.correct === S.list.length){ sounds.win(); rain(); } else if (S.correct >= 2) burst(innerWidth/2, innerHeight/3, 60);
-  } else { S.i++; quizAsk(); }
-}
-function quizFifty(){
-  if (S.state !== 'asking' || !S.ll.fifty) return;
-  S.ll.fifty = false;
-  S.hidden = shuffle(S.choices.map((c, k) => ({ c, k })).filter(x => !x.c.ok)).slice(0, 2).map(x => x.k);
-  quizRender();
-}
-function quizTime(){
-  if (S.state !== 'asking' || !S.ll.time) return;
-  S.ll.time = false; S.left += 10; S.total = Math.max(S.total, S.left); quizRender();
-}
-qz.addEventListener('click', e => {
-  const b = e.target.closest('[data-act]'); if (!b) return;
-  ({ start: quizStart, next: quizNext, fifty: quizFifty, time: quizTime, sfx: () => { sfx.on = !sfx.on; quizRender(); }, pick: () => quizAnswer(+b.dataset.k) })[b.dataset.act]?.();
-});
-const quizBusy = () => S.state === 'asking' || S.state === 'feedback';
-function quizKey(e){
-  if (S.state === 'asking' && /^[1-4]$/.test(e.key)){ const k = +e.key - 1; if (!S.hidden.includes(k)) quizAnswer(k); return true; }
-  if (S.state === 'feedback' && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')){ quizNext(); return true; }
-  if (quizBusy() && ['ArrowLeft','ArrowRight',' ','PageDown','PageUp'].includes(e.key)) return true;
-  return false;
-}
-
 /* ───────────── เด็ค ───────────── */
 const slides = $$('.slide');
 let cur = 0, seen = new Set();
@@ -1331,15 +959,13 @@ function countUp(root){
   });
 }
 const panelOf = id => { const p = $$('#' + id + ' .tabpanel').find(x => !x.hidden); return p ? p.id : ''; };
-const tabDraw = { tabSteps: drawSteps, tabImg: imgDraw, tabAlias: drawAlias, tabSound: () => { sndUi(); sndDraw(); } };
+const tabDraw = { tabSteps: drawSteps, tabImg: imgDraw };
 const hooks = {
   's-title':    { enter: () => startAnim(heroFrame) },
   's-pipeline': { enter: () => startAnim(pipeFrame) },
   's-demo':     { enter: () => startAnim(demoFrame, true) },   // ภาพขยับคือเนื้อหาของสไลด์นี้ จึงมีปุ่มหยุดแทน
   's-adc':      { enter: () => tabDraw[panelOf('s-adc')]?.(), leave: stepsStop },
-  's-nyquist':  { enter: () => tabDraw[panelOf('s-nyquist')]?.(), leave: sndStop },
-  's-dac':      { enter: () => startAnim(dacFrame) },
-  's-quiz':     { enter: () => { quizRender(); if (S.state === 'asking') timerStart(); }, leave: timerStop }
+  's-dac':      { enter: () => startAnim(dacFrame) }
 };
 function show(i){
   i = clamp(i, 0, slides.length-1);
@@ -1386,7 +1012,6 @@ document.addEventListener('keydown', e => {
   if (modalOpen()){ if (e.key === 'Escape') closeDetail(); return; }
   wake();
   const tag = (e.target.tagName || '').toLowerCase();
-  if (slides[cur].id === 's-quiz' && quizKey(e)){ e.preventDefault(); return; }
   if (tag === 'input' && e.target.type === 'number') return;
   const k = e.key;
   if (e.target.matches && e.target.matches('[role=button]') && (k === 'Enter' || k === ' ')){ e.preventDefault(); e.target.click(); return; }
@@ -1403,7 +1028,7 @@ document.addEventListener('keydown', e => {
 let tx = null;
 document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 document.addEventListener('touchend', e => {
-  if (tx === null || modalOpen() || e.target.closest('input,canvas,#quiz,.tw,pre')){ tx = null; return; }
+  if (tx === null || modalOpen() || e.target.closest('input,canvas,.tw,pre')){ tx = null; return; }
   const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 60) show(cur + (dx < 0 ? 1 : -1));
 }, { passive: true });
 let rz = 0; window.addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(redrawNow); });
@@ -1422,7 +1047,7 @@ function openDetail(id, byMouse){
   const t = document.getElementById('d-' + id); if (!t) return;
   mFrom = byMouse ? null : document.activeElement;
   if (byMouse) document.activeElement?.blur?.();
-  stepsStop(); sndStop();
+  stepsStop();
   mBody.replaceChildren(t.content.cloneNode(true));
   modal.classList.add('on'); $('#deck').inert = $('#nav').inert = true;
   $('.box', modal).scrollTop = 0; $('#mClose').focus({ preventScroll: true });
@@ -1438,7 +1063,6 @@ modal.addEventListener('click', e => { if (e.target === modal || e.target.closes
 $$('#stepCards .card').forEach(c => c.addEventListener('click', () => { stepsStop(); stepLayer = +c.dataset.layer; drawSteps(); }));
 $('#stepsPlay').addEventListener('click', stepsPlay);
 $('#stepsAll').addEventListener('click', () => { stepsStop(); stepLayer = 3; drawSteps(); });
-['fA', 'fsA'].forEach(id => $('#'+id).addEventListener('input', drawAlias));
 $('#dacR').addEventListener('input', () => dacFrame(performance.now()));
 $('#dmT').addEventListener('input', () => demoFrame(performance.now()));
 $('#dmPause').addEventListener('click', e => {
@@ -1446,17 +1070,11 @@ $('#dmPause').addEventListener('click', e => {
   b.setAttribute('aria-pressed', dm.paused); b.textContent = dm.paused ? '▶ เล่นภาพ' : '⏸ หยุดภาพ';
   $('#s-demo').classList.toggle('dm-paused', dm.paused);
 });
-$$('[data-pre]').forEach(b => b.addEventListener('click', () => { const [f, fs] = b.dataset.pre.split(','); $('#fA').value = f; $('#fsA').value = fs; drawAlias(); }));
 $$('[data-tabs]').forEach(g => $$('[data-tab]', g).forEach(b => b.addEventListener('click', () => {
   $$('[data-tab]', g).forEach(x => x.setAttribute('aria-pressed', x === b));
   const sl = g.closest('.slide'); $$('.tabpanel', sl).forEach(p => { p.hidden = p.id !== b.dataset.tab; });
-  if (b.dataset.tab !== 'tabSound') sndStop();
   requestAnimationFrame(() => { syncRanges(); tabDraw[b.dataset.tab]?.(); });
 })));
-$$('[data-sfs]').forEach(b => b.addEventListener('click', () => { snd.fs = +b.dataset.sfs; if (snd.playing) sndStop(); sndUi(); sndDraw(); }));
-$$('[data-sbits]').forEach(b => b.addEventListener('click', () => { snd.bits = +b.dataset.sbits; if (snd.playing) sndStop(); sndUi(); sndDraw(); }));
-$('#sAA').addEventListener('change', e => { snd.aa = e.target.checked; if (snd.playing) sndStop(); sndUi(); sndDraw(); });
-$('#sPlay').addEventListener('click', sndPlay);
 $('#nImg').addEventListener('input', imgDraw);
 const ci = $('#cImg'); ci.addEventListener('pointermove', imgPointer); ci.addEventListener('pointerdown', imgPointer);
 
